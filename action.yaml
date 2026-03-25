@@ -1,0 +1,56 @@
+name: 'PR Triage'
+description: 'AI-powered pull request evaluation — helps maintainers quickly assess if a PR is worth reviewing'
+author: 'Elifterminal'
+
+branding:
+  icon: 'git-pull-request'
+  color: 'blue'
+
+inputs:
+  api-key:
+    description: 'LLM API key (Anthropic, OpenAI, or Google). Store as a GitHub Secret.'
+    required: true
+  provider:
+    description: 'LLM provider: "anthropic", "openai", or "gemini"'
+    required: false
+    default: 'anthropic'
+  model:
+    description: 'Specific model override. Defaults: anthropic=claude-sonnet-4-20250514, openai=gpt-4o-mini'
+    required: false
+    default: ''
+  pass-threshold:
+    description: 'Minimum score for PASS recommendation (default: 80)'
+    required: false
+    default: '80'
+  reject-threshold:
+    description: 'Maximum score for REJECT recommendation (default: 39)'
+    required: false
+    default: '39'
+  post-comment:
+    description: 'Post results as a PR comment (default: true)'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'GitHub token for API access'
+    required: false
+    default: ${{ github.token }}
+  max-diff-size:
+    description: 'Maximum diff characters to send to LLM (default: 12000)'
+    required: false
+    default: '12000'
+  ignore-paths:
+    description: 'Comma-separated glob patterns to exclude (e.g., "*.md,docs/**")'
+    required: false
+    default: ''
+
+outputs:
+  score:
+    description: 'Triage confidence score (0-100)'
+  recommendation:
+    description: 'PASS, REVIEW, or REJECT'
+  summary:
+    description: 'Short reasoning summary'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

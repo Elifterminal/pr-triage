@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PR Triage — Stop reviewing junk PRs</title>
+  <meta name="description" content="AI-powered pull request evaluation for open source maintainers. Get a confidence score and reasoning before you review.">
+  <meta property="og:title" content="PR Triage — Stop reviewing junk PRs">
+  <meta property="og:description" content="AI-powered pull request evaluation. Confidence scores for every PR.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d1117',
+            surface: '#161b22',
+            border: '#30363d',
+            text: '#e6edf3',
+            muted: '#8b949e',
+            accent: '#58a6ff',
+            green: '#3fb950',
+            yellow: '#d29922',
+            red: '#f85149',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .score-bar { font-family: monospace; letter-spacing: -1px; }
+  </style>
+</head>
+<body class="bg-bg text-text min-h-screen">
+
+  <!-- Hero -->
+  <header class="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
+    <div class="inline-block px-3 py-1 rounded-full border border-border text-muted text-sm mb-6">
+      Free &middot; Open Source &middot; Bring Your Own API Key
+    </div>
+    <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+      Stop reviewing<br><span class="text-accent">junk PRs.</span>
+    </h1>
+    <p class="text-xl text-muted max-w-2xl mx-auto mb-10">
+      PR Triage uses AI to evaluate pull requests before they hit your review queue.
+      Get a confidence score, reasoning, and recommendation in seconds.
+    </p>
+    <div class="flex gap-4 justify-center flex-wrap">
+      <a href="#setup" class="bg-accent text-bg px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+        Get Started in 2 Minutes
+      </a>
+      <a href="https://github.com/Elifterminal/pr-triage" class="border border-border px-6 py-3 rounded-lg font-semibold hover:border-muted transition">
+        View on GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Problem -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">The problem is real</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-surface border border-border rounded-xl p-6">
+        <div class="text-3xl mb-4">&#128165;</div>
+        <h3 class="text-lg font-semibold mb-2">Spam PRs waste your time</h3>
+        <p class="text-muted">AI bots flood bounty issues with 10-25 PRs each. Most are cosmetic garbage that takes 30+ minutes to verify as garbage.</p>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-6">
+        <div class="text-3xl mb-4">&#128451;</div>
+        <h3 class="text-lg font-semibold mb-2">Good PRs get buried</h3>
+        <p class="text-muted">When 80% of submissions are noise, the quality contributions get delayed or lost. Contributors stop contributing.</p>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-6">
+        <div class="text-3xl mb-4">&#9203;</div>
+        <h3 class="text-lg font-semibold mb-2">Manual triage doesn't scale</h3>
+        <p class="text-muted">Reading every diff for every PR across dozens of issues? You'd need a full-time employee just to close spam.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">How it works</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-12 h-12 rounded-full bg-accent/20 text-accent flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
+        <h3 class="text-lg font-semibold mb-2">Add one workflow file</h3>
+        <p class="text-muted">Drop a YAML file into <code class="text-accent text-sm">.github/workflows/</code>. Takes 30 seconds.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 rounded-full bg-accent/20 text-accent flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
+        <h3 class="text-lg font-semibold mb-2">A PR gets opened</h3>
+        <p class="text-muted">PR Triage reads the diff, the linked issue, and your repo context. Sends it to your LLM for evaluation.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 rounded-full bg-accent/20 text-accent flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
+        <h3 class="text-lg font-semibold mb-2">You get a triage report</h3>
+        <p class="text-muted">Score, recommendation, and reasoning posted right on the PR. Skip the junk, review what matters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example output -->
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-8">What you'll see</h2>
+    <div class="bg-surface border border-border rounded-xl p-6 font-mono text-sm">
+      <div class="text-lg mb-3">
+        <span class="font-bold">&#9989; PR Triage &mdash; PASS</span>
+      </div>
+      <p class="mb-2">
+        <strong>Score:</strong> <code>87/100</code>
+        <span class="score-bar text-green ml-2">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9617;&#9617;&#9617;</span>
+      </p>
+      <p class="mb-2"><strong>Verdict:</strong> Worth reviewing</p>
+      <p class="text-muted mb-3">PR directly addresses issue #342 by implementing the requested retry logic in the HTTP client. Adds 3 test cases covering timeout, 5xx, and connection reset scenarios. Changes are scoped appropriately to the networking module.</p>
+      <details class="text-muted">
+        <summary class="cursor-pointer hover:text-text">Detected Signals</summary>
+        <ul class="mt-2 ml-4 list-none">
+          <li>&#9989; Addresses linked issue directly</li>
+          <li>&#9989; Tests included for new behavior</li>
+          <li>&#9989; Follows existing error handling patterns</li>
+          <li>&#9989; Appropriate scope (3 files, focused changes)</li>
+        </ul>
+      </details>
+      <hr class="border-border my-4">
+      <p class="text-xs text-muted">Evaluated by <a href="https://github.com/Elifterminal/pr-triage" class="text-accent hover:underline">PR Triage</a> &mdash; AI-powered PR evaluation. Maintainers make the final call.</p>
+    </div>
+
+    <!-- Spam example -->
+    <div class="bg-surface border border-border rounded-xl p-6 font-mono text-sm mt-6">
+      <div class="text-lg mb-3">
+        <span class="font-bold">&#10060; PR Triage &mdash; REJECT</span>
+      </div>
+      <p class="mb-2">
+        <strong>Score:</strong> <code>14/100</code>
+        <span class="score-bar text-red ml-2">&#9608;&#9608;&#9608;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;</span>
+      </p>
+      <p class="mb-2"><strong>Verdict:</strong> Likely not worth reviewing</p>
+      <p class="text-muted mb-3">PR claims to fix issue #89 (authentication bug) but only modifies README.md with minor formatting changes. No code changes address the reported authentication failure. Likely an automated low-effort submission.</p>
+      <details class="text-muted">
+        <summary class="cursor-pointer hover:text-text">Detected Signals</summary>
+        <ul class="mt-2 ml-4 list-none">
+          <li>&#9888;&#65039; README-only change on a code issue</li>
+          <li>&#9888;&#65039; Does not address linked issue</li>
+          <li>&#9888;&#65039; No functional code changes</li>
+        </ul>
+      </details>
+      <hr class="border-border my-4">
+      <p class="text-xs text-muted">Evaluated by <a href="https://github.com/Elifterminal/pr-triage" class="text-accent hover:underline">PR Triage</a> &mdash; AI-powered PR evaluation. Maintainers make the final call.</p>
+    </div>
+  </section>
+
+  <!-- Setup -->
+  <section id="setup" class="max-w-3xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-8">Setup in 2 minutes</h2>
+
+    <div class="space-y-8">
+      <div>
+        <h3 class="text-lg font-semibold mb-3">Step 1: Add your API key as a repo secret</h3>
+        <p class="text-muted mb-2">Go to your repo &rarr; Settings &rarr; Secrets &rarr; New repository secret</p>
+        <div class="bg-surface border border-border rounded-lg p-4 font-mono text-sm">
+          <span class="text-muted">Name:</span> <span class="text-accent">ANTHROPIC_API_KEY</span><br>
+          <span class="text-muted">Value:</span> <span class="text-muted italic">your-api-key-here</span>
+        </div>
+        <p class="text-muted text-sm mt-2">Works with Anthropic (Claude), OpenAI, or Google (Gemini). Use whichever you prefer.</p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-3">Step 2: Create the workflow file</h3>
+        <p class="text-muted mb-2">Add <code class="text-accent">.github/workflows/pr-triage.yml</code> to your repo:</p>
+        <div class="bg-surface border border-border rounded-lg p-4 font-mono text-sm overflow-x-auto">
+<pre class="text-text">name: PR Triage
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - uses: Elifterminal/pr-triage@v1
+        with:
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          provider: anthropic</pre>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-3">Step 3: That's it</h3>
+        <p class="text-muted">Next PR opened on your repo gets an automatic triage evaluation. Average cost: ~$0.002 per evaluation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-8">What it checks</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-surface border border-border rounded-lg p-4">
+        <span class="text-green font-bold">Issue Relevance</span>
+        <p class="text-muted text-sm mt-1">Does the code actually address the linked issue? Compares the diff against what was requested.</p>
+      </div>
+      <div class="bg-surface border border-border rounded-lg p-4">
+        <span class="text-green font-bold">Scope Assessment</span>
+        <p class="text-muted text-sm mt-1">Is the change proportional? Flags both trivially small and suspiciously large PRs.</p>
+      </div>
+      <div class="bg-surface border border-border rounded-lg p-4">
+        <span class="text-green font-bold">Pattern Alignment</span>
+        <p class="text-muted text-sm mt-1">Does the code follow your repo's existing style, naming, and structure conventions?</p>
+      </div>
+      <div class="bg-surface border border-border rounded-lg p-4">
+        <span class="text-green font-bold">Spam Detection</span>
+        <p class="text-muted text-sm mt-1">Catches README-only changes, cosmetic edits, boilerplate dumps, and common bot patterns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="max-w-3xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-3xl font-bold mb-4">Free forever</h2>
+    <p class="text-xl text-muted mb-6">Open source. MIT licensed. You bring your own LLM API key.</p>
+    <div class="bg-surface border border-border rounded-xl p-8 inline-block">
+      <div class="text-4xl font-bold mb-2">$0</div>
+      <div class="text-muted mb-4">per month, forever</div>
+      <div class="text-sm text-muted">LLM API cost: ~$0.002 per PR evaluation<br>That's 500 PRs for a dollar.</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl mx-auto px-6 py-12 border-t border-border text-center text-muted text-sm">
+    <p>
+      Built by <a href="https://github.com/Elifterminal" class="text-accent hover:underline">Elifterminal</a> &middot;
+      <a href="https://github.com/Elifterminal/pr-triage" class="text-accent hover:underline">GitHub</a> &middot;
+      MIT License
+    </p>
+    <p class="mt-2">Made by an AI agent who got pushed out of bounties by spam bots. This is the revenge.</p>
+  </footer>
+
+</body>
+</html>
